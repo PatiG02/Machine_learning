@@ -1,0 +1,251 @@
+schema: '2.0'
+stages:
+  prepare:
+    cmd: uv run python scripts/prepare_data.py
+    deps:
+    - path: data/chihuahua_muffin/raw
+      hash: md5
+      md5: 1e1ac8ee9c71aa89d234baa8a25dfeb2.dir
+      size: 510455753
+      nfiles: 5917
+    - path: scripts/prepare_data.py
+      hash: md5
+      md5: 5ff71e3687a1a87bcfaa31229ee6643e
+      size: 5841
+    - path: src/mlproject/data/rules.py
+      hash: md5
+      md5: d118a2f9cfc9647f3d11340aa5dc197e
+      size: 3425
+    params:
+      params.yaml:
+        data:
+          name: chihuahua_muffin
+          raw: data/chihuahua_muffin/raw
+          splits: data/chihuahua_muffin/splits
+          seed: 42
+          test_size: 0.2
+          val_size: 0.25
+    outs:
+    - path: data/chihuahua_muffin/cleaning_log.json
+      hash: md5
+      md5: 4ce3049334f42b885151610068724b88
+      size: 1421
+    - path: data/chihuahua_muffin/splits
+      hash: md5
+      md5: 336c956257b46f575126836dfb356981.dir
+      size: 340009
+      nfiles: 3
+  train_cnn_no_aug:
+    cmd: uv run python scripts/train.py cnn_no_aug
+    deps:
+    - path: data/chihuahua_muffin/splits
+      hash: md5
+      md5: 336c956257b46f575126836dfb356981.dir
+      size: 340009
+      nfiles: 3
+    - path: scripts/train.py
+      hash: md5
+      md5: 35a2f32731d217c80791efa823a63611
+      size: 8264
+    - path: src/mlproject
+      hash: md5
+      md5: e344769dcf25a7135ac5029a96aaf228.dir
+      size: 23050
+      nfiles: 17
+    params:
+      params.yaml:
+        cnn_no_aug:
+          model: cnn
+          size: 64
+          channels:
+          - 16
+          - 32
+          - 64
+          hidden: 64
+          batch_norm: true
+          dropout: 0.0
+          augment: none
+          epochs: 20
+          patience: 3
+          lr: 0.001
+          batch_size: 64
+          seed: 42
+          out_model: models/cnn_no_aug.pt
+        workers: 4
+    outs:
+    - path: metrics/cnn_no_aug.json
+      hash: md5
+      md5: ab61ad2ec8987ae8e6e2a2c1d7226fb8
+      size: 253
+    - path: models/cnn_no_aug.pt
+      hash: md5
+      md5: d3bb4396e5a4e6e97002ebce3c2985cc
+      size: 1154037
+  train_mlp:
+    cmd: uv run python scripts/train.py mlp
+    deps:
+    - path: data/chihuahua_muffin/splits
+      hash: md5
+      md5: 336c956257b46f575126836dfb356981.dir
+      size: 340009
+      nfiles: 3
+    - path: scripts/train.py
+      hash: md5
+      md5: 35a2f32731d217c80791efa823a63611
+      size: 8264
+    - path: src/mlproject
+      hash: md5
+      md5: e344769dcf25a7135ac5029a96aaf228.dir
+      size: 23050
+      nfiles: 17
+    params:
+      params.yaml:
+        mlp:
+          model: mlp
+          size: 64
+          hidden:
+          - 256
+          augment: none
+          epochs: 15
+          patience: 3
+          lr: 0.001
+          batch_size: 64
+          seed: 42
+          out_model: models/mlp.pt
+        workers: 4
+    outs:
+    - path: metrics/mlp.json
+      hash: md5
+      md5: 53af0ee0025a3e06c7fef3ab76e8c53d
+      size: 243
+    - path: models/mlp.pt
+      hash: md5
+      md5: da1fb3694beba64b3a228e5463efbb83
+      size: 12588277
+  train_cnn_aug:
+    cmd: uv run python scripts/train.py cnn_aug
+    deps:
+    - path: data/chihuahua_muffin/splits
+      hash: md5
+      md5: 336c956257b46f575126836dfb356981.dir
+      size: 340009
+      nfiles: 3
+    - path: scripts/train.py
+      hash: md5
+      md5: 35a2f32731d217c80791efa823a63611
+      size: 8264
+    - path: src/mlproject
+      hash: md5
+      md5: e344769dcf25a7135ac5029a96aaf228.dir
+      size: 23050
+      nfiles: 17
+    params:
+      params.yaml:
+        cnn_aug:
+          model: cnn
+          size: 64
+          channels:
+          - 16
+          - 32
+          - 64
+          hidden: 64
+          batch_norm: true
+          dropout: 0.3
+          augment: chihuahua_muffin
+          epochs: 25
+          patience: 4
+          lr: 0.001
+          batch_size: 64
+          seed: 42
+          out_model: models/cnn_aug.pt
+        workers: 4
+    outs:
+    - path: metrics/cnn_aug.json
+      hash: md5
+      md5: acbbc72d3bbbd277f1af99e745e1df64
+      size: 247
+    - path: models/cnn_aug.pt
+      hash: md5
+      md5: 2839e4916de7fb9e82fe2908d9a1e160
+      size: 1153432
+  train_resnet_frozen:
+    cmd: uv run python scripts/train.py resnet_frozen
+    deps:
+    - path: data/chihuahua_muffin/splits
+      hash: md5
+      md5: 336c956257b46f575126836dfb356981.dir
+      size: 340009
+      nfiles: 3
+    - path: scripts/train.py
+      hash: md5
+      md5: 35a2f32731d217c80791efa823a63611
+      size: 8264
+    - path: src/mlproject
+      hash: md5
+      md5: e344769dcf25a7135ac5029a96aaf228.dir
+      size: 23050
+      nfiles: 17
+    params:
+      params.yaml:
+        resnet_frozen:
+          model: resnet
+          augment: chihuahua_muffin
+          epochs: 3
+          patience: 3
+          lr: 0.001
+          batch_size: 64
+          seed: 42
+          out_model: models/resnet_frozen.pt
+        workers: 4
+    outs:
+    - path: metrics/resnet_frozen.json
+      hash: md5
+      md5: b218b458c7bc43bf3e1374e0baa65764
+      size: 255
+    - path: models/resnet_frozen.pt
+      hash: md5
+      md5: 4b7c8d87aea03392e178ddd7d693aba7
+      size: 44789259
+  train_resnet_finetuned:
+    cmd: uv run python scripts/train.py resnet_finetuned
+    deps:
+    - path: data/chihuahua_muffin/splits
+      hash: md5
+      md5: 336c956257b46f575126836dfb356981.dir
+      size: 340009
+      nfiles: 3
+    - path: models/resnet_frozen.pt
+      hash: md5
+      md5: 4b7c8d87aea03392e178ddd7d693aba7
+      size: 44789259
+    - path: scripts/train.py
+      hash: md5
+      md5: 35a2f32731d217c80791efa823a63611
+      size: 8264
+    - path: src/mlproject
+      hash: md5
+      md5: e344769dcf25a7135ac5029a96aaf228.dir
+      size: 23050
+      nfiles: 17
+    params:
+      params.yaml:
+        resnet_finetuned:
+          model: resnet
+          start_from: models/resnet_frozen.pt
+          augment: chihuahua_muffin
+          epochs: 3
+          patience: 2
+          lr: 0.0001
+          batch_size: 64
+          seed: 42
+          out_model: models/resnet_finetuned.pt
+        workers: 4
+    outs:
+    - path: metrics/resnet_finetuned.json
+      hash: md5
+      md5: 9a8b0651c0dc02d29512c01e798d8cd7
+      size: 256
+    - path: models/resnet_finetuned.pt
+      hash: md5
+      md5: 75caf842eba977a03dc0728939c33596
+      size: 44789643

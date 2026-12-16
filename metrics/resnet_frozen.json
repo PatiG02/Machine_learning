@@ -1,0 +1,11 @@
+{
+  "run_id": "56b3d7fdbf2d4b1eac385bc7b92cd9fe",
+  "stage": "resnet_frozen",
+  "best_epoch": 2,
+  "stopped_epoch": 3,
+  "best_val_loss": 0.0263,
+  "best_val_accuracy": 0.9924,
+  "val_f1_macro": 0.9923,
+  "val_roc_auc": 0.9997,
+  "total_seconds": 1111.7
+}

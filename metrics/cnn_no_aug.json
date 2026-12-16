@@ -1,0 +1,11 @@
+{
+  "run_id": "b990829d24cc419cab1b21f14e2bdcda",
+  "stage": "cnn_no_aug",
+  "best_epoch": 10,
+  "stopped_epoch": 13,
+  "best_val_loss": 0.238,
+  "best_val_accuracy": 0.9096,
+  "val_f1_macro": 0.9082,
+  "val_roc_auc": 0.9705,
+  "total_seconds": 369.93
+}

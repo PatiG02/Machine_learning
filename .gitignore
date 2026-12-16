@@ -1,5 +1,8 @@
 # Data and results never go to Git
-data/*
+data/**
+!data/**/
+!data/**/*.dvc
+!data/**/.gitignore
 !data/.gitkeep
 state/minio/*
 !state/minio/.gitkeep

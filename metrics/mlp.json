@@ -1,0 +1,11 @@
+{
+  "run_id": "51821b98df404ad2b3a61741dd65761b",
+  "stage": "mlp",
+  "best_epoch": 4,
+  "stopped_epoch": 7,
+  "best_val_loss": 0.6293,
+  "best_val_accuracy": 0.765,
+  "val_f1_macro": 0.759,
+  "val_roc_auc": 0.8423,
+  "total_seconds": 168.38
+}

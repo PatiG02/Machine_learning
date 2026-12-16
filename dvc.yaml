@@ -1,0 +1,88 @@
+stages:
+  prepare:
+    cmd: uv run python scripts/prepare_data.py
+    deps:
+      - scripts/prepare_data.py
+      - src/mlproject/data/rules.py
+      - data/chihuahua_muffin/raw
+    params:
+      - data
+    outs:
+      - data/chihuahua_muffin/splits
+      - data/chihuahua_muffin/cleaning_log.json
+
+  train_mlp:
+    cmd: uv run python scripts/train.py mlp
+    deps:
+      - scripts/train.py
+      - src/mlproject
+      - data/chihuahua_muffin/splits
+    params:
+      - mlp
+      - workers
+    outs:
+      - models/mlp.pt
+    metrics:
+      - metrics/mlp.json:
+          cache: false
+
+  train_cnn_no_aug:
+    cmd: uv run python scripts/train.py cnn_no_aug
+    deps:
+      - scripts/train.py
+      - src/mlproject
+      - data/chihuahua_muffin/splits
+    params:
+      - cnn_no_aug
+      - workers
+    outs:
+      - models/cnn_no_aug.pt
+    metrics:
+      - metrics/cnn_no_aug.json:
+          cache: false
+
+  train_cnn_aug:
+    cmd: uv run python scripts/train.py cnn_aug
+    deps:
+      - scripts/train.py
+      - src/mlproject
+      - data/chihuahua_muffin/splits
+    params:
+      - cnn_aug
+      - workers
+    outs:
+      - models/cnn_aug.pt
+    metrics:
+      - metrics/cnn_aug.json:
+          cache: false
+
+  train_resnet_frozen:
+    cmd: uv run python scripts/train.py resnet_frozen
+    deps:
+      - scripts/train.py
+      - src/mlproject
+      - data/chihuahua_muffin/splits
+    params:
+      - resnet_frozen
+      - workers
+    outs:
+      - models/resnet_frozen.pt
+    metrics:
+      - metrics/resnet_frozen.json:
+          cache: false
+
+  train_resnet_finetuned:
+    cmd: uv run python scripts/train.py resnet_finetuned
+    deps:
+      - scripts/train.py
+      - src/mlproject
+      - data/chihuahua_muffin/splits
+      - models/resnet_frozen.pt
+    params:
+      - resnet_finetuned
+      - workers
+    outs:
+      - models/resnet_finetuned.pt
+    metrics:
+      - metrics/resnet_finetuned.json:
+          cache: false

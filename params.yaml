@@ -1,0 +1,72 @@
+workers: 4
+
+data:
+  name: chihuahua_muffin
+  raw: data/chihuahua_muffin/raw
+  splits: data/chihuahua_muffin/splits
+  seed: 42
+  test_size: 0.2
+  val_size: 0.25
+
+mlp:
+  model: mlp
+  size: 64
+  hidden: [256]
+  augment: none
+  epochs: 15
+  patience: 3
+  lr: 0.001
+  batch_size: 64
+  seed: 42
+  out_model: models/mlp.pt
+
+cnn_no_aug:
+  model: cnn
+  size: 64
+  channels: [16, 32, 64]
+  hidden: 64
+  batch_norm: true
+  dropout: 0.0
+  augment: none
+  epochs: 20
+  patience: 3
+  lr: 0.001
+  batch_size: 64
+  seed: 42
+  out_model: models/cnn_no_aug.pt
+
+cnn_aug:
+  model: cnn
+  size: 64
+  channels: [16, 32, 64]
+  hidden: 64
+  batch_norm: true
+  dropout: 0.3
+  augment: chihuahua_muffin
+  epochs: 25
+  patience: 4
+  lr: 0.001
+  batch_size: 64
+  seed: 42
+  out_model: models/cnn_aug.pt
+
+resnet_frozen:
+  model: resnet
+  augment: chihuahua_muffin
+  epochs: 3
+  patience: 3
+  lr: 0.001
+  batch_size: 64
+  seed: 42
+  out_model: models/resnet_frozen.pt
+
+resnet_finetuned:
+  model: resnet
+  start_from: models/resnet_frozen.pt
+  augment: chihuahua_muffin
+  epochs: 3
+  patience: 2
+  lr: 0.0001
+  batch_size: 64
+  seed: 42
+  out_model: models/resnet_finetuned.pt
