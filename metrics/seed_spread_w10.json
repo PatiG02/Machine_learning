@@ -1,0 +1,44 @@
+{
+  "cnn_aug": [
+    {
+      "run_id": "d5a4718fd02a49c4b86f995be813e388",
+      "stage": "cnn_aug",
+      "best_epoch": 5,
+      "stopped_epoch": 9,
+      "best_val_loss": 0.278,
+      "best_val_accuracy": 0.8969,
+      "val_f1_macro": 0.8965,
+      "val_roc_auc": 0.955,
+      "total_seconds": 270.05
+    },
+    {
+      "run_id": "2fec08d51ac7407d8d30505e4f1203dc",
+      "seed": 123,
+      "val_acc": 0.9095519864750634,
+      "val_f1": 0.9093901240453576,
+      "val_auc": 0.9767581721915285,
+      "val_loss": 0.21069877071342324
+    }
+  ],
+  "resnet_finetuned": [
+    {
+      "run_id": "208f75ab97624277a0826121fdcce7c1",
+      "stage": "resnet_finetuned",
+      "best_epoch": 1,
+      "stopped_epoch": 3,
+      "best_val_loss": 0.0065,
+      "best_val_accuracy": 0.9975,
+      "val_f1_macro": 0.9974,
+      "val_roc_auc": 1.0,
+      "total_seconds": 2588.92
+    },
+    {
+      "run_id": "10862d5ed8e14a4d98d7081c15fd2a53",
+      "seed": 123,
+      "val_acc": 0.9983093829247676,
+      "val_f1": 0.9982984097394827,
+      "val_auc": 1.0,
+      "val_loss": 0.0039007618536528897
+    }
+  ]
+}
